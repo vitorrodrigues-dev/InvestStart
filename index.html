@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Acesse sua conta InvestStart — fintech de educação financeira para jovens." />
+  <title>InvestStart — Acesse sua conta</title>
+
+  <!-- Tailwind via Play CDN (v3): roda direto no navegador, sem build.
+       Por isso o projeto abre só com o index.html, sem npm/node_modules. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tokens da marca viram utilitários do Tailwind (ex.: bg-navy-900, text-brand).
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:  { 900: '#0a0f24', 800: '#0f1a3a', 700: '#1a2547' },
+            brand: { DEFAULT: '#22c55e', dark: '#16a34a' },
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+
+  <!-- CSS próprio: fonte, variáveis e microinterações (o que o Tailwind não cobre). -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="min-h-screen bg-navy-900 font-sans text-white antialiased">
+  <!-- main = conteúdo principal da página (landmark de acessibilidade). -->
+  <main class="grid min-h-screen lg:grid-cols-2">
+
+    <!-- ===================================================
+         LADO ESQUERDO — apresentação da marca
+         No mobile fica em cima; no desktop, à esquerda.
+         =================================================== -->
+    <section class="flex flex-col justify-center gap-8 px-8 py-14 sm:px-12 lg:px-16">
+      <!-- Marca: "Invest" branco + "Start" verde -->
+      <p class="text-2xl font-bold tracking-tight">
+        Invest<span class="text-brand">Start</span>
+      </p>
+
+      <!-- Chamada principal -->
+      <div class="max-w-md">
+        <h1 class="text-4xl font-extrabold leading-tight text-brand sm:text-5xl">
+          Educação financeira para jovens
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-slate-300">
+          Aprenda a investir, simule rendimentos e acompanhe suas metas
+          de forma simples e visual.
+        </p>
+      </div>
+
+      <!-- Diferenciais: lista de verdade (ul/li), não divs soltas. -->
+      <ul class="flex flex-col gap-4">
+        <li class="flex items-start gap-3">
+          <span class="feature-dot" aria-hidden="true">&check;</span>
+          <span class="text-slate-200">Simulador de investimentos com rentabilidade real</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="feature-dot" aria-hidden="true">&check;</span>
+          <span class="text-slate-200">Gráficos e relatórios de evolução financeira</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="feature-dot" aria-hidden="true">&check;</span>
+          <span class="text-slate-200">Metas personalizadas e dicas de finanças</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================================================
+         LADO DIREITO — formulário de acesso
+         =================================================== -->
+    <section class="flex items-center justify-center bg-slate-200 px-6 py-14 text-slate-900">
+      <div class="login-card w-full max-w-sm">
+
+        <!-- Abas Entrar / Cadastrar (estáticas: sem JS nesta entrega) -->
+        <div class="flex gap-6 border-b border-slate-300">
+          <button type="button" class="tab tab--active" aria-current="page">Entrar</button>
+          <button type="button" class="tab">Cadastrar</button>
+        </div>
+
+        <p class="mt-6 text-sm text-slate-500">Acesse sua conta para continuar</p>
+
+        <!-- form de verdade: cada input tem seu label associado por id/for. -->
+        <form class="mt-6 flex flex-col gap-5" action="#" novalidate>
+          <div class="flex flex-col gap-1.5">
+            <label for="email" class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              E-mail
+            </label>
+            <input
+              id="email" name="email" type="email" autocomplete="email"
+              placeholder="seu@email.com" class="field" />
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="senha" class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Senha
+              </label>
+              <a href="#" class="text-xs font-medium text-brand-dark hover:underline">
+                Esqueci minha senha
+              </a>
+            </div>
+            <input
+              id="senha" name="senha" type="password" autocomplete="current-password"
+              placeholder="••••••••" class="field" />
+          </div>
+
+          <button type="submit" class="btn-primary mt-2">Entrar na conta</button>
+        </form>
+
+        <!-- Divisor "ou" -->
+        <div class="my-6 flex items-center gap-4 text-xs uppercase text-slate-400">
+          <span class="h-px flex-1 bg-slate-300"></span>
+          ou
+          <span class="h-px flex-1 bg-slate-300"></span>
+        </div>
+
+        <p class="text-center text-sm text-slate-500">
+          Não tem conta?
+          <a href="#" class="font-semibold text-brand-dark hover:underline">Criar conta grátis</a>
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
